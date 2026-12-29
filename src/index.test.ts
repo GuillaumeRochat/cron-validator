@@ -16,6 +16,18 @@ describe('validate', () => {
     expect(valid).toBeTruthy()
   })
 
+  it('should allow five fields when seconds are optional', () => {
+    expect(isValidCron('* * * * *', { seconds: true })).toBeTruthy()
+  })
+
+  it('should require six fields with strictSeconds', () => {
+    expect(isValidCron('* * * * *', { strictSeconds: true })).toBeFalsy()
+    expect(isValidCron('* * * * *', { seconds: true, strictSeconds: true })).toBeFalsy()
+    expect(isValidCron('59 * * * * *', { strictSeconds: true })).toBeTruthy()
+    expect(isValidCron('60 * * * * *', { strictSeconds: true })).toBeFalsy()
+    expect(isValidCron('* * * * * * *', { strictSeconds: true })).toBeFalsy()
+  })
+
   it('should accept 5 symbols to support without seconds', () => {
     const valid = isValidCron('* * * * *')
     expect(valid).toBeTruthy()

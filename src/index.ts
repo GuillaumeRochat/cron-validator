@@ -174,6 +174,7 @@ const split = (cron: string): string[] => {
 type Options = {
   alias: boolean
   seconds: boolean
+  strictSeconds: boolean
   allowBlankDay: boolean
   allowSevenAsSunday: boolean
   allowNthWeekdayOfMonth: boolean
@@ -182,6 +183,7 @@ type Options = {
 const defaultOptions: Options = {
   alias: false,
   seconds: false,
+  strictSeconds: false,
   allowBlankDay: false,
   allowSevenAsSunday: false,
   allowNthWeekdayOfMonth: false,
@@ -192,7 +194,9 @@ export const isValidCron = (cron: string, partialOptions?: Partial<Options>): bo
 
   const splits = split(cron)
 
-  if (splits.length > (options.seconds ? 6 : 5) || splits.length < 5) {
+  const minFields = options.strictSeconds ? 6 : 5
+  const maxFields = options.seconds || options.strictSeconds ? 6 : 5
+  if (splits.length < minFields || splits.length > maxFields) {
     return false
   }
 

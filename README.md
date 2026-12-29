@@ -45,6 +45,16 @@ cron.isValidCron('* * * * * *', { seconds: true });
 // true
 ```
 
+With `seconds: true`, five-field expressions are still valid. Use `strictSeconds: true` to require a seconds field:
+
+```js
+cron.isValidCron('* * * * *', { strictSeconds: true });
+// false
+
+cron.isValidCron('0 * * * * *', { strictSeconds: true });
+// true
+```
+
 The same goes to enable the `alias` support for months and weekdays:
 
 ```js
